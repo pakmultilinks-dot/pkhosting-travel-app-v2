@@ -73,7 +73,7 @@
     var total = first + renew * 2;
     var el = card.querySelector(".plan-total");
     if (el) {
-      el.textContent = "3-year total: " + fmt(total) + " (first year " + fmt(first) + " + 2 renewals at " + fmt(renew) + ")";
+      el.textContent = "3-year total at 1-year renewal prices: " + fmt(total) + " (first year " + fmt(first) + " + 2 renewals at " + fmt(renew) + ")";
     }
   });
 
@@ -139,7 +139,7 @@
     domainTableBody.innerHTML = "";
     DOMAINS.forEach(function (d) {
       if (filter === "pk" && d.ext.slice(-3) !== ".pk") { return; }
-      if (filter === "cheap" && d.reg >= 5000) { return; }
+      if (filter === "cheap") { var yearlyRenew = d.term === "2yr" ? d.renew / 2 : d.renew; if (yearlyRenew >= 5000) { return; } }
       if (q && d.ext.indexOf(q) === -1) { return; }
       var tr = document.createElement("tr");
       var termLabel = d.term === "2yr" ? "2 years" : "1 year";
